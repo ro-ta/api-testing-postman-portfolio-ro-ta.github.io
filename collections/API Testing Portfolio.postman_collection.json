@@ -8,11 +8,52 @@
   "item": [
     {
       "name": "TC01 - Retrieve All Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Response contains 10 users\", function () {",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(10);",
+              "});",
+              "",
+              "pm.test(\"Each user has required fields\", function () {",
+              "    const users = pm.response.json();",
+              "",
+              "    users.forEach(function (user) {",
+              "        pm.expect(user).to.have.property(\"id\");",
+              "        pm.expect(user).to.have.property(\"name\");",
+              "        pm.expect(user).to.have.property(\"username\");",
+              "        pm.expect(user).to.have.property(\"email\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
         }
       },
       "response": []
@@ -96,6 +137,62 @@
     },
     {
       "name": "TC03 – Retrieve Posts by User ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// 1. Verify HTTP status",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// 2. Verify response is an array",
+              "pm.test(\"Response is an array\", function () {",
+              "    const posts = pm.response.json();",
+              "",
+              "    pm.expect(posts).to.be.an(\"array\");",
+              "});",
+              "",
+              "// 3. Verify response is not empty",
+              "pm.test(\"Response contains posts\", function () {",
+              "    const posts = pm.response.json();",
+              "",
+              "    pm.expect(posts.length).to.be.greaterThan(0);",
+              "});",
+              "",
+              "// 4. Verify all posts belong to user ID 1",
+              "pm.test(\"All posts belong to user ID 1\", function () {",
+              "    const posts = pm.response.json();",
+              "",
+              "    posts.forEach(function (post) {",
+              "        pm.expect(post.userId).to.eql(1);",
+              "    });",
+              "});",
+              "",
+              "// 5. Verify mandatory fields",
+              "pm.test(\"All posts contain mandatory fields\", function () {",
+              "    const posts = pm.response.json();",
+              "",
+              "    posts.forEach(function (post) {",
+              "        pm.expect(post).to.have.property(\"userId\");",
+              "        pm.expect(post).to.have.property(\"id\");",
+              "        pm.expect(post).to.have.property(\"title\");",
+              "        pm.expect(post).to.have.property(\"body\");",
+              "    });",
+              "});",
+              "",
+              "// 6. Verify correct number of posts",
+              "pm.test(\"User has 10 posts\", function () {",
+              "    const posts = pm.response.json();",
+              "",
+              "    pm.expect(posts).to.have.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
@@ -122,11 +219,47 @@
     },
     {
       "name": "TC04 - Retrieve Posts by Non-Existing User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"No posts found for non-existing user\", function () {",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(0);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "https://jsonplaceholder.typicode.com/posts?userId=999",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "999"
+            }
+          ]
         }
       },
       "response": []
@@ -204,6 +337,47 @@
     },
     {
       "name": "TC06 - Update an Existing Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is a JSON object\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response).to.not.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Post ID matches the requested resource\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Title has been updated\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.title).to.eql(\"Updated Postman Portfolio\");",
+              "});",
+              "",
+              "pm.test(\"Body has been updated\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.body).to.eql(",
+              "        \"This post has been completely updated using PUT.\"",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"User ID is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -234,11 +408,71 @@
     },
     {
       "name": "TC07 - Partially Update an Existing Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is a JSON object\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response).to.not.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Post ID is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Only the requested title value is updated\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.title).to.eql(",
+              "        \"Partially Updated with PATCH\"",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Response contains the body field\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.have.property(\"body\");",
+              "});",
+              "",
+              "pm.test(\"Response contains the userId field\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.have.property(\"userId\");",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PATCH",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Partially Updated with PATCH\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
         }
       },
       "response": []
@@ -287,6 +521,36 @@
         }
       },
       "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "",
+          "// 1. Verify response Content-Type",
+          "pm.test(\"Response Content-Type is JSON\", function () {",
+          "    const contentType = pm.response.headers.get(\"Content-Type\");",
+          "",
+          "    pm.expect(contentType).to.include(\"application/json\");",
+          "});",
+          "",
+          "// 2. Verify response time",
+          "pm.test(\"Response time is below 5000 ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});",
+          "",
+          "// 3. Verify response body is valid JSON",
+          "pm.test(\"Response body contains valid JSON\", function () {",
+          "    const response = pm.response.json();",
+          "",
+          "    pm.expect(response).to.exist;",
+          "});",
+          ""
+        ],
+        "type": "text/javascript"
+      }
     }
   ]
 }
