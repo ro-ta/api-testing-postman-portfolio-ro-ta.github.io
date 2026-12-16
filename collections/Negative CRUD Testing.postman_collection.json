@@ -1,0 +1,349 @@
+{
+  "info": {
+    "_postman_id": "6bcf7ded-a2d1-4240-a2c2-53a98cdb53bb",
+    "name": "Negative CRUD Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38334517"
+  },
+  "item": [
+    {
+      "name": "TC09 - Missing Required Field",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"Response does not contain the missing title\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.not.have.property(\"title\");",
+              "});",
+              "",
+              "pm.test(\"Response contains submitted fields\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.body).to.eql(\"Post created without title.\");",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response contains an ID\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"id\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"body\": \"Post created without title.\",\r\n  \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "**Purpose:** Evaluate how the API handles a POST request with a missing title field.\n\n**Test scenario:** Send a POST request to `/posts` containing body and userId, while intentionally omitting title.\n\n**Expected observation:** Determine whether the API accepts the incomplete payload.\n\n**Actual result:** HTTP 201 Created.\n\n**Conclusion:** The API accepted the request despite the missing title field.\n\n**Testing type:** Negative testing – POST (Missing required field)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC10 -  Invalid Data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Verify HTTP response status",
+              "pm.test(\"Response status is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Verify response body is valid JSON",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "});",
+              "",
+              "// Verify the API returns the submitted values",
+              "pm.test(\"API returns the submitted invalid data\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(12345);",
+              "    pm.expect(response.body).to.eql(true);",
+              "    pm.expect(response.userId).to.eql(\"one\");",
+              "});",
+              "",
+              "// Verify response contains an ID",
+              "pm.test(\"Response contains an ID\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": 12345,\r\n  \"body\": true,\r\n  \"userId\": \"one\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "**Purpose:** Evaluate how the API handles invalid data types in a POST request.\n\n**Test scenario:** Send a POST request to `/posts` using a numeric title, a boolean body and a string userId instead of the expected data types.\n\n**Expected observation:** Check whether the API validates the submitted data types.\n\n**Actual result:** HTTP 201 Created.\n\n**Conclusion:** The API accepted the submitted values with unexpected data types.\n\n**Testing type:** Negative testing – POST (Invalid data types)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC11 - Invalid Payload",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"Response contains the submitted title\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.title).to.eql(\"Incomplete PUT Update\");",
+              "});",
+              "",
+              "pm.test(\"Response contains the requested ID\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response does not contain omitted fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.not.have.property(\"body\");",
+              "    pm.expect(response).to.not.have.property(\"userId\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Incomplete PUT Update\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "**Purpose:** Evaluate how the API handles an incomplete PUT update.\n\n**Test scenario:** Send a PUT request to `/posts/1` containing only the title field, omitting body and userId.\n\n**Expected observation:** Check whether the API accepts an incomplete resource representation.\n\n**Actual result:** Record the HTTP status and response after execution.\n\n**Testing type:** Negative testing – PUT (Incomplete payload)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC12 -  Invalid Payload",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"API returns submitted invalid data types\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(98765);",
+              "    pm.expect(response.body).to.eql(false);",
+              "    pm.expect(response.userId).to.eql(\"invalid\");",
+              "});",
+              "",
+              "pm.test(\"Response contains the requested ID\", function () {",
+              "    pm.expect(pm.response.json().id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": 98765,\r\n  \"body\": false,\r\n  \"userId\": \"invalid\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "**Purpose:** Evaluate how the API handles invalid data types during a partial update.\n\n**Test scenario:** Send a PATCH request to `/posts/1` using a numeric title, a boolean body and a string userId.\n\n**Expected observation:** Check whether the API validates the submitted field types.\n\n**Actual result:** Record the HTTP status and response after execution.\n\n**Testing type:** Negative testing – PATCH (Invalid data types)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC13 - Non-Existing ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"{}\");",
+              "});",
+              "",
+              "pm.test(\"Response body is empty object\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+              "    pm.expect(Object.keys(pm.response.json())).to.have.lengthOf(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/9999",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "9999"
+          ]
+        },
+        "description": "**Purpose:** Evaluate how the API handles a DELETE request targeting a resource that does not exist.\n\n**Test scenario:** Send a DELETE request to `/posts/9999`.\n\n**Expected observation:** Check how the API responds when the requested resource cannot be found.\n\n**Actual result:** Record the HTTP status and response body after execution.\n\n**Testing type:** Negative testing – DELETE (Non-existing resource).\n\n**Note:** JSONPlaceholder simulates delete operations and does not guarantee actual resource existence or deletion."
+      },
+      "response": []
+    }
+  ]
+}
