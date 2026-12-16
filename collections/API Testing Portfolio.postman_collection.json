@@ -54,7 +54,8 @@
           "path": [
             "users"
           ]
-        }
+        },
+        "description": "**Purpose:** Retrieve the complete list of users from the API.\n\n**Test scenario:** Send a GET request to the `/users` endpoint.\n\n**Expected result:** HTTP 200 OK. The response should contain an array of users with the expected user information.\n\n**Validation:** Verify the response status, JSON structure, number of users and required user fields.\n\n**Testing type:** Positive testing – GET (Read)."
       },
       "response": []
     },
@@ -131,7 +132,8 @@
             "users",
             "1"
           ]
-        }
+        },
+        "description": "**Purpose:** Retrieve a specific user using their unique ID.\n\n**Test scenario:** Send a GET request to `/users/1`.\n\n**Expected result:** HTTP 200 OK. The response should contain the details of the requested user.\n\n**Validation:** Verify the status code, user ID, name, username, email and response structure.\n\n**Testing type:** Positive testing – GET (Read)."
       },
       "response": []
     },
@@ -213,7 +215,8 @@
               "value": "1"
             }
           ]
-        }
+        },
+        "description": "**Purpose:** Retrieve all posts associated with a specific user.\n\n**Test scenario:** Send a GET request to `/posts?userId=1`.\n\n**Expected result:** HTTP 200 OK. The response should contain posts associated with user ID 1.\n\n**Validation:** Verify the response is an array, contains the expected number of posts and that every post has userId equal to 1.\n\n**Testing type:** Positive testing – GET (Read) with query parameters."
       },
       "response": []
     },
@@ -260,7 +263,8 @@
               "value": "999"
             }
           ]
-        }
+        },
+        "description": "**Purpose:** Verify how the API handles a request for posts associated with a user ID that does not exist.\n\n**Test scenario:** Send a GET request to `/posts?userId=999`.\n\n**Expected result:** HTTP 200 OK with an empty array.\n\n**Validation:** Verify the status code and confirm that the response array contains no elements.\n\n**Testing type:** Positive testing – GET (Read), empty result handling."
       },
       "response": []
     },
@@ -331,7 +335,8 @@
           "path": [
             "posts"
           ]
-        }
+        },
+        "description": "**Purpose:** Create a new post by submitting valid data to the API.\n\n**Test scenario:** Send a POST request to `/posts` with a valid title, body and userId.\n\n**Expected result:** HTTP 201 Created. The response should contain the submitted data and a generated post ID.\n\n**Validation:** Verify the status code, returned fields and generated ID.\n\n**Testing type:** Positive testing – POST (Create)."
       },
       "response": []
     },
@@ -402,7 +407,8 @@
             "posts",
             "1"
           ]
-        }
+        },
+        "description": "**Purpose:** Update an existing post by replacing its resource data.\n\n**Test scenario:** Send a PUT request to `/posts/1` with a complete valid payload.\n\n**Expected result:** HTTP 200 OK. The response should contain the updated post data.\n\n**Validation:** Verify the status code, post ID and updated title, body and userId.\n\n**Testing type:** Positive testing – PUT (Update)."
       },
       "response": []
     },
@@ -473,7 +479,8 @@
             "posts",
             "1"
           ]
-        }
+        },
+        "description": "**Purpose:** Partially update an existing post without submitting the complete resource representation.\n\n**Test scenario:** Send a PATCH request to `/posts/1` with an updated title only.\n\n**Expected result:** HTTP 200 OK. The response should contain the updated title.\n\n**Validation:** Verify the status code, updated title and the expected response fields.\n\n**Testing type:** Positive testing – PATCH (Partial Update)."
       },
       "response": []
     },
@@ -518,7 +525,8 @@
             "posts",
             "1"
           ]
-        }
+        },
+        "description": "**Purpose:** Send a request to delete an existing post.\n\n**Test scenario:** Send a DELETE request to `/posts/1`.\n\n**Expected result:** HTTP 200 OK with an empty JSON object.\n\n**Validation:** Verify the status code and response body.\n\n**Testing type:** Positive testing – DELETE (Delete).\n\n**Note:** JSONPlaceholder simulates delete operations and does not permanently modify server data."
       },
       "response": []
     }
