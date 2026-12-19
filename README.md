@@ -47,7 +47,47 @@ api-testing-postman-portfolio/
 ├── documentation/
 └── screenshots/
 ```
+## Advanced API Testing Suite
 
+This collection demonstrates advanced API testing techniques using Postman and JavaScript.
+
+### Testing Features
+
+- Request Chaining using Collection Variables.
+- JSON Schema Validation.
+- Dynamic response assertions.
+- Data-Driven Testing using JavaScript Pre-request Scripts.
+- Positive and edge-case test data.
+- CRUD operations: GET, POST, PUT, PATCH and DELETE.
+
+### Data-Driven Testing
+
+The POST request (TC05) uses seven different test data sets:
+
+1. Standard positive test data.
+2. Integration Testing data.
+3. QA Automation data.
+4. Empty title.
+5. Empty body.
+6. Special characters.
+7. Long title (250 characters).
+
+The same API request is executed with different input values. Dynamic assertions compare the API response against the expected test data.
+
+### Test Execution – Postman
+
+- Tool: Postman Collection Runner
+- Collection: Advanced
+- Result: **243 assertions passed**
+- Failed assertions: **0**
+
+### Test Environment
+
+- API: JSONPlaceholder
+- Base URL: `https://jsonplaceholder.typicode.com`
+- Scripting language: JavaScript
+
+**Note:** JSONPlaceholder simulates write operations. POST, PUT and PATCH responses do not represent persistent database changes. Edge-case tests verify response consistency, not actual server-side validation.
 ## Project Status
 
 In progress – API requests, automated assertions and test documentation are being developed.
