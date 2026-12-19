@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Postman API Testing Portfolio",
+    "body": "First data-driven API test."
+  },
+  {
+    "title": "Integration Testing",
+    "body": "Testing API integration with different data."
+  },
+  {
+    "title": "QA Automation",
+    "body": "Testing dynamic request data."
+  },
+  {
+    "title": "",
+    "body": "Testing an empty title."
+  },
+  {
+    "title": "Testing Empty Body",
+    "body": ""
+  },
+  {
+    "title": "Special Characters !@#$%^&*()",
+    "body": "Testing special characters: à è ì ò ù / < > &"
+  },
+  {
+    "title": "Boundary Testing - AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "body": "Testing a long title."
+  }
+]
