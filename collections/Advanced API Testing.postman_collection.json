@@ -157,7 +157,56 @@
               "    pm.expect(response.address).to.be.an(\"object\");",
               "    pm.expect(response.address.city).to.be.a(\"string\");",
               "    pm.expect(response.address.street).to.be.a(\"string\");",
-              "});"
+              "});",
+              "",
+              "",
+              "pm.test(\"Response matches Single User schema\", function () {",
+              "    const schema = {",
+              "        type: \"object\",",
+              "        required: [",
+              "            \"id\", \"name\", \"username\", \"email\",",
+              "            \"address\", \"phone\", \"website\", \"company\"",
+              "        ],",
+              "        properties: {",
+              "            id: { type: \"integer\" },",
+              "            name: { type: \"string\" },",
+              "            username: { type: \"string\" },",
+              "            email: { type: \"string\" },",
+              "            address: {",
+              "                type: \"object\",",
+              "                required: [\"street\", \"suite\", \"city\", \"zipcode\", \"geo\"],",
+              "                properties: {",
+              "                    street: { type: \"string\" },",
+              "                    suite: { type: \"string\" },",
+              "                    city: { type: \"string\" },",
+              "                    zipcode: { type: \"string\" },",
+              "                    geo: {",
+              "                        type: \"object\",",
+              "                        required: [\"lat\", \"lng\"],",
+              "                        properties: {",
+              "                            lat: { type: \"string\" },",
+              "                            lng: { type: \"string\" }",
+              "                        }",
+              "                    }",
+              "                }",
+              "            },",
+              "            phone: { type: \"string\" },",
+              "            website: { type: \"string\" },",
+              "            company: {",
+              "                type: \"object\",",
+              "                required: [\"name\", \"catchPhrase\", \"bs\"],",
+              "                properties: {",
+              "                    name: { type: \"string\" },",
+              "                    catchPhrase: { type: \"string\" },",
+              "                    bs: { type: \"string\" }",
+              "                }",
+              "            }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              ""
             ]
           }
         }
@@ -245,6 +294,25 @@
               "    pm.expect(firstPostId).to.be.a(\"number\");",
               "",
               "    pm.collectionVariables.set(\"postId\", firstPostId);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response matches Posts array schema\", function () {",
+              "    const schema = {",
+              "        type: \"array\",",
+              "        items: {",
+              "            type: \"object\",",
+              "            required: [\"userId\", \"id\", \"title\", \"body\"],",
+              "            properties: {",
+              "                userId: { type: \"integer\" },",
+              "                id: { type: \"integer\" },",
+              "                title: { type: \"string\" },",
+              "                body: { type: \"string\" }",
+              "            }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
               "});",
               ""
             ]
@@ -337,7 +405,7 @@
               "",
               "pm.test(\"Response contains the expected title\", function () {",
               "    const response = pm.response.json();",
-              "    const expectedTitle = pm.collectionVariables.get(\"newPostTitle\");",
+              "    const expectedTitle = pm.collectionVariables.get(\"title\");",
               "",
               "    pm.expect(response.title).to.eql(expectedTitle);",
               "});",
@@ -351,7 +419,49 @@
               "",
               "pm.test(\"Response contains a generated ID\", function () {",
               "    pm.expect(pm.response.json()).to.have.property(\"id\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response matches Created Post schema\", function () {",
+              "    const schema = {",
+              "        type: \"object\",",
+              "        required: [\"userId\", \"id\", \"title\", \"body\"],",
+              "        properties: {",
+              "            userId: { type: \"integer\" },",
+              "            id: { type: \"integer\" },",
+              "            title: { type: \"string\" },",
+              "            body: { type: \"string\" }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "pm.test(\"Response contains the expected body\", function () {",
+              "    const response = pm.response.json();",
+              "    const expectedBody = pm.collectionVariables.get(\"body\");",
+              "",
+              "    pm.expect(response.body).to.eql(expectedBody);",
               "});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Get test data from the external JSON file",
+              "const title = pm.iterationData.get(\"title\");",
+              "const body = pm.iterationData.get(\"body\");",
+              "",
+              "// Save test data into Collection Variables",
+              "pm.collectionVariables.set(\"title\", title);",
+              "pm.collectionVariables.set(\"body\", body);",
+              "",
+              "// Log current test data",
+              "console.log(\"Iteration:\", pm.info.iteration + 1);",
+              "console.log(\"Title:\", title);",
+              "console.log(\"Body:\", body);"
             ]
           }
         }
@@ -361,7 +471,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"title\": \"{{newPostTitle}}\",\r\n  \"body\": \"This post was created during API testing.\",\r\n  \"userId\": {{userId}}\r\n}",
+          "raw": "{\r\n  \"title\": \"{{title}}\",\r\n  \"body\": \"{{body}}\",\r\n  \"userId\": {{userId}}\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -377,7 +487,7 @@
             "posts"
           ]
         },
-        "description": "**Purpose:** Create a new post by submitting valid data to the API.\n\n**Test scenario:** Send a POST request to `/posts` with a valid title, body and userId.\n\n**Expected result:** HTTP 201 Created. The response should contain the submitted data and a generated post ID.\n\n**Validation:** Verify the status code, returned fields and generated ID.\n\n**Testing type:** Positive testing – POST (Create)."
+        "description": "**Objective:** Verify the POST endpoint using multiple sets of test data.\n\n**Test approach:**\n\n- Use JavaScript Pre-request Scripts to generate test data.\n    \n- Use `pm.info.iteration` to select the current test data.\n    \n- Store dynamic values in Collection Variables.\n    \n- Execute the same POST request with different input values.\n    \n- Use dynamic Post-response assertions to compare the API response with the expected values.\n    \n\n**Test scenarios:**\n\n- Positive test data.\n    \n- Empty title.\n    \n- Empty body.\n    \n- Special characters.\n    \n- Long title (250 characters).\n    \n\n**Expected result:**\n\n- HTTP status code 201.\n    \n- Response contains the expected title and body.\n    \n- Response contains the required fields.\n    \n- All configured assertions pass.\n    \n\n**Test execution:** Postman Collection Runner – 7 iterations.\n\n**Note:** JSONPlaceholder simulates POST operations. These tests verify response consistency, not server-side validation or data persistence.\n\nEndFragment"
       },
       "response": []
     },
@@ -416,7 +526,24 @@
               "    const expectedUserId = Number(pm.collectionVariables.get(\"userId\"));",
               "",
               "    pm.expect(response.userId).to.eql(expectedUserId);",
-              "});"
+              "});",
+              "",
+              "",
+              "pm.test(\"Response matches Updated Post schema\", function () {",
+              "    const schema = {",
+              "        type: \"object\",",
+              "        required: [\"userId\", \"id\", \"title\", \"body\"],",
+              "        properties: {",
+              "            userId: { type: \"integer\" },",
+              "            id: { type: \"integer\" },",
+              "            title: { type: \"string\" },",
+              "            body: { type: \"string\" }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              ""
             ]
           }
         }
@@ -475,7 +602,24 @@
               "    const expectedId = Number(pm.collectionVariables.get(\"postId\"));",
               "",
               "    pm.expect(response.id).to.eql(expectedId);",
-              "});"
+              "});",
+              "",
+              "",
+              "pm.test(\"Response matches Patched Post schema\", function () {",
+              "    const schema = {",
+              "        type: \"object\",",
+              "        required: [\"userId\", \"id\", \"title\", \"body\"],",
+              "        properties: {",
+              "            userId: { type: \"integer\" },",
+              "            id: { type: \"integer\" },",
+              "            title: { type: \"string\" },",
+              "            body: { type: \"string\" }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              ""
             ]
           }
         }
@@ -595,6 +739,14 @@
     },
     {
       "key": "newPostTitle",
+      "value": ""
+    },
+    {
+      "key": "title",
+      "value": ""
+    },
+    {
+      "key": "body",
       "value": ""
     }
   ]
