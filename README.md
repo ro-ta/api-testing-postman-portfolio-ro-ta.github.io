@@ -1,28 +1,31 @@
-# API Testing & Integration Testing Portfolio
+# API Testing Portfolio – Postman & Newman
 
 ## Project Overview
 
-This repository demonstrates practical experience in **API Testing and Integration Testing** using Postman, JavaScript and Newman.
+This repository contains an API testing portfolio developed using Postman, JavaScript and Newman.
 
-The project focuses on validating REST API endpoints, verifying response structures, checking HTTP status codes, testing CRUD operations, implementing request chaining, validating JSON schemas and executing data-driven tests.
+The project demonstrates practical API testing skills, including CRUD operations, positive and negative testing, request chaining, JSON Schema validation, dynamic assertions, data-driven testing and Continuous Integration using GitHub Actions.
 
-It was developed as part of a QA Automation portfolio to demonstrate practical API testing skills and an understanding of test design, test execution and automated test reporting.
+The API under test is [JSONPlaceholder](https://jsonplaceholder.typicode.com/), a free fake REST API used for testing and prototyping.
 
 ## Technologies & Tools
 
-- **Postman** – API testing and collection management.
-- **JavaScript** – Pre-request scripts and automated assertions.
-- **Newman** – Command-line execution of Postman collections.
-- **Newman HTML Extra Reporter** – HTML test reports.
-- **JSON Schema** – API response structure validation.
-- **Node.js & npm** – Runtime environment and package management.
-- **Git & GitHub** – Version control and project management.
-- **JSONPlaceholder** – REST API used as the test environment.
+- Postman – API testing and collection management
+- JavaScript – Test scripts and dynamic assertions
+- Newman – Command-line execution of Postman collections
+- Newman HTML Extra Reporter – HTML test reports
+- Node.js and npm – Runtime and package management
+- Git and GitHub – Version control and repository management
+- GitHub Actions – Continuous Integration (CI)
 
-## Project Structure
+## Repository Structure
 
 ```text
 api-testing-postman-portfolio/
+│
+├── .github/
+│   └── workflows/
+│       └── newman-tests.yml
 │
 ├── collections/
 │   ├── Positive CRUD.postman_collection.json
@@ -32,253 +35,190 @@ api-testing-postman-portfolio/
 ├── environment/
 │   └── JSONPlaceholder - Environment.postman_environment.json
 │
-├── test-data/
+├── test - data/
 │   └── post-data.json
 │
 ├── newman/
-│   └── advanced-api-test-report.html
+│   ├── advanced-api-test-report.html
+│   └── .gitkeep
 │
-├── README.md
-└── .gitignore
+├── documentation/
+├── screenshots/
+│
+├── .gitignore
+└── README.md
 ```
 
 ## API Under Test
 
-**API:** JSONPlaceholder
+JSONPlaceholder REST API.
 
-**Base URL:**
+Main endpoints used:
 
-`https://jsonplaceholder.typicode.com`
-
-JSONPlaceholder is a free fake REST API designed for testing and prototyping.
-
-The project uses the following resources:
-
-- `/users`
-- `/posts`
-
-The API supports GET, POST, PUT, PATCH and DELETE operations.
-
-**Important:** JSONPlaceholder simulates write operations. POST, PUT, PATCH and DELETE responses do not represent persistent database changes. Tests validate API responses and expected behaviour, not actual database persistence.
+- GET `/users`
+- GET `/users/{id}`
+- GET `/posts?userId={id}`
+- POST `/posts`
+- PUT `/posts/{id}`
+- PATCH `/posts/{id}`
+- DELETE `/posts/{id}`
 
 ## Test Coverage
 
-The project is organised into three Postman collections.
-
 ### 1. Positive CRUD Testing
 
-This collection focuses on successful API operations.
+Tests the main CRUD operations:
 
-Testing includes:
+- GET – Retrieve resources
+- POST – Create a resource
+- PUT – Update a resource
+- PATCH – Partially update a resource
+- DELETE – Delete a resource
 
-- GET requests to retrieve resources.
-- POST requests to create resources.
-- PUT requests to update existing resources.
-- PATCH requests to partially update resources.
-- DELETE requests to remove resources.
-- HTTP status code validation.
-- Response body verification.
+### 2. Negative API Testing
 
-### 2. Negative CRUD Testing
+Tests invalid or unexpected input scenarios and verifies the API responses.
 
-This collection focuses on negative and invalid-input scenarios.
-
-Testing includes:
-
-- Requests involving invalid or non-existing resource identifiers.
-- Empty or missing input values.
-- Validation of API responses for negative scenarios.
-- Verification of response status codes and response structures.
-
-These tests demonstrate how to approach negative testing and edge cases. Actual server-side input validation is limited by the behaviour of the JSONPlaceholder test API.
+Note: JSONPlaceholder is a simulated API. Some write operations and validation scenarios do not reproduce the behaviour of a production database or backend.
 
 ### 3. Advanced API Testing
 
-The Advanced API Testing collection contains eight test cases.
+The advanced collection includes eight test cases:
 
-| Test Case | Method | Endpoint | Description |
-|---|---|---|---|
-| TC01 | GET | `/users` | Retrieve all users |
-| TC02 | GET | `/users/{id}` | Retrieve a user by ID |
-| TC03 | GET | `/posts?userId={id}` | Retrieve posts by user ID |
-| TC04 | GET | `/posts?userId=999` | Retrieve posts for a non-existing user |
-| TC05 | POST | `/posts` | Create a new post |
-| TC06 | PUT | `/posts/{id}` | Update an existing post |
-| TC07 | PATCH | `/posts/{id}` | Partially update an existing post |
-| TC08 | DELETE | `/posts/{id}` | Delete an existing post |
+| Test Case | Method | Description |
+|---|---|---|
+| TC01 | GET | Retrieve all users |
+| TC02 | GET | Retrieve a user by ID |
+| TC03 | GET | Retrieve posts by user ID |
+| TC04 | GET | Retrieve posts for a non-existing user |
+| TC05 | POST | Create a new post |
+| TC06 | PUT | Update an existing post |
+| TC07 | PATCH | Partially update an existing post |
+| TC08 | DELETE | Delete an existing post |
 
-### Advanced Testing Features
+## Advanced Testing Features
 
-**Request Chaining**
+### Request Chaining
 
-Collection Variables are used to store values extracted from API responses and reuse them in subsequent requests.
+Collection Variables are used to store and reuse dynamic values, such as `userId` and `postId`, across different requests.
 
-Examples:
-- Saving the first user ID from TC01.
-- Reusing the user ID in TC02 and TC03.
-- Saving a post ID from TC03 for subsequent operations.
+This allows subsequent requests to use values obtained from previous API responses.
 
-**JSON Schema Validation**
+### JSON Schema Validation
 
-JSON Schema validation is implemented to verify response structures, mandatory properties and expected data types.
+JSON Schema validation is implemented to verify the structure and data types of API responses.
 
-Schemas are used for:
-- Users array.
-- Single user.
-- Posts array.
-- Created post.
-- Updated post.
-- Patched post.
+### Dynamic Assertions
 
-**Dynamic Assertions**
+JavaScript assertions validate response status codes, response bodies, mandatory fields, IDs, data types and expected values.
 
-JavaScript assertions validate:
-- HTTP status codes.
-- Response content type.
-- Response time.
-- JSON response validity.
-- Mandatory fields.
-- Expected IDs and values.
-- Response structure.
-- Data consistency.
+### Data-Driven Testing
 
-**Data-Driven Testing**
+TC05 uses an external JSON file containing seven different test datasets.
 
-TC05 uses an external JSON file (`post-data.json`) containing seven different test data sets.
+The Pre-request Script retrieves the data using:
 
-The same POST request is executed with different input values.
+```javascript
+const title = pm.iterationData.get("title");
+const body = pm.iterationData.get("body");
+```
 
-Test scenarios include:
+The values are saved into Collection Variables and reused in the request body and response assertions.
 
-1. Standard positive test data.
-2. Integration testing data.
-3. QA automation data.
-4. Empty title.
-5. Empty body.
-6. Special characters and accented characters.
-7. Long title (250 characters).
+The datasets include standard values, empty fields, special characters and long text.
 
-The implementation uses:
-- `pm.iterationData.get()` to retrieve external test data.
-- JavaScript Pre-request Scripts to prepare the request data.
-- Collection Variables to store dynamic values.
-- Post-response assertions to compare actual and expected responses.
+## Newman – Command Line Execution
 
-This approach separates test data from request logic and improves test reusability.
+Newman is used to execute Postman collections from the command line.
 
-## Newman – Command-Line Test Execution
-
-Newman is used to execute Postman collections from the command line without opening the Postman application.
-
-### Installation
-
-Prerequisites:
-- Node.js
-- npm
-
-Install Newman globally:
+Installation:
 
 ```bash
 npm install -g newman
-```
-
-Install the HTML Extra Reporter:
-
-```bash
 npm install -g newman-reporter-htmlextra
 ```
 
-Check the installed versions:
+Execution from the repository root:
 
 ```bash
-node -v
-npm -v
-newman -v
+newman run "collections/Advanced API Testing.postman_collection.json" -e "environment/JSONPlaceholder - Environment.postman_environment.json" -d "test - data/post-data.json"
 ```
 
-### Execute the Advanced API Testing Collection
-
-Run the following command from the repository root directory:
+Generate an HTML report:
 
 ```bash
-newman run "collections/Advanced API Testing.postman_collection.json" -e "environments/JSONPlaceholder - Environment.postman_environment.json" -d "test-data/post-data.json" -r cli,htmlextra --reporter-htmlextra-export "newman/advanced-api-test-report.html"
+newman run "collections/Advanced API Testing.postman_collection.json" -e "environment/JSONPlaceholder - Environment.postman_environment.json" -d "test - data/post-data.json" -r cli,htmlextra --reporter-htmlextra-export "newman/advanced-api-test-report.html"
 ```
-
-Command explanation:
-
-| Command | Purpose |
-|---|---|
-| `newman run` | Executes a Postman collection |
-| `-e` | Loads the Postman environment |
-| `-d` | Loads external JSON test data |
-| `-r cli,htmlextra` | Enables terminal and HTML reporting |
-| `--reporter-htmlextra-export` | Defines the HTML report output path |
-
-The generated HTML report can be opened in a web browser.
 
 ## Test Execution Results
 
-### Advanced API Testing – Newman
-
-The latest complete execution produced the following results:
+The latest successful Newman execution produced the following results:
 
 | Metric | Result |
 |---|---:|
-| Iterations | 7 |
-| Requests executed | 56 |
-| Test scripts | 112 |
-| Pre-request scripts | 7 |
-| Assertions | 483 |
-| Failed tests | 0 |
-| Total duration | 25 seconds |
-| Average response time | 314 ms |
+| Total Iterations | 7 |
+| Total Requests | 56 |
+| Test Scripts | 112 |
+| Pre-request Scripts | 7 |
+| Total Assertions | 483 |
+| Failed Assertions | 0 |
+| Skipped Tests | 0 |
+| Total Duration | 5.1 seconds |
+| Average Response Time | 68 ms |
 
-**Execution status: All 483 assertions passed.**
+**Execution Status: Successful**
 
-The seven iterations correspond to the seven external data sets used by TC05.
+## Continuous Integration – GitHub Actions
 
-The other requests in the collection were also executed during each iteration.
+GitHub Actions is configured to automatically execute the Newman API test collection.
 
-### Test Evidence
+The workflow is triggered by:
 
-The HTML report is generated in:
+- Push events to the main branch
+- Pull requests targeting the main branch
+- Manual execution through workflow_dispatch
 
-`newman/advanced-api-test-report.html`
+The CI workflow performs the following steps:
 
-It provides a visual overview of the automated test execution, including request results, assertions and execution details.
+1. Checks out the repository.
+2. Sets up Node.js.
+3. Installs Newman and the HTML reporter.
+4. Executes the API test collection with the environment and external test data.
+5. Generates an HTML test report.
+6. Uploads the report as a downloadable GitHub Actions artifact.
+
+The latest verified CI execution completed successfully with 483 assertions and zero failures.
+
+## Test Reports
+
+The repository contains the generated HTML report in the `newman/` folder.
+
+GitHub Actions also uploads the HTML report as a downloadable artifact in ZIP format after each workflow execution.
 
 ## Skills Demonstrated
 
-This project demonstrates practical knowledge of:
-
-- REST API Testing.
-- Functional Testing.
-- Positive and Negative Testing.
-- CRUD Operations.
-- HTTP Methods and Status Codes.
-- Request and Response Validation.
-- JavaScript Test Scripting.
-- Postman Collection Variables.
-- Request Chaining.
-- JSON Schema Validation.
-- Data-Driven Testing.
-- External JSON Test Data.
-- Newman CLI.
-- Automated Test Reporting.
-- Test Execution and Result Analysis.
+- REST API testing
+- HTTP methods and status codes
+- Positive and negative testing
+- CRUD operations
+- JavaScript test scripting
+- Dynamic assertions
+- JSON Schema validation
+- Request chaining
+- Data-driven testing
+- Postman Collections and Environments
+- Newman command-line execution
+- HTML test reporting
+- Git and GitHub
+- CI/CD with GitHub Actions
 
 ## Future Improvements
 
-Planned improvements for this portfolio include:
-
-- Integrating automated API tests into a CI/CD pipeline using GitHub Actions.
-- Adding automated test execution on repository updates.
-- Expanding API test coverage.
-- Developing a separate API testing project using Python and Pytest.
-- Building an end-to-end web testing project using Playwright.
+- Expand API test coverage.
+- Integrate additional API testing frameworks.
+- Explore Python and Pytest.
+- Explore UI automation with Playwright.
 
 ## Author
 
-QA Tester | API & Integration Testing | QA Automation
-
-This repository is part of a practical QA portfolio focused on API testing, integration testing and test automation.
+QA Tester | API Testing | Integration Testing | Test Automation
