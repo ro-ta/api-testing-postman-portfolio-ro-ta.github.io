@@ -29,7 +29,7 @@ api-testing-postman-portfolio/
 │   ├── Negative CRUD.postman_collection.json
 │   └── Advanced API Testing.postman_collection.json
 │
-├── environments/
+├── environment/
 │   └── JSONPlaceholder - Environment.postman_environment.json
 │
 ├── test-data/
